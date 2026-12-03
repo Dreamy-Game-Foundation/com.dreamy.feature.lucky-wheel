@@ -1,5 +1,23 @@
 # Dreamy Lucky Wheel
 
+<!-- DREAMY-QUICKSTART:START -->
+## Dùng nhanh
+
+Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
+
+- [`LuckyWheelInstaller.RegisterConfig`](Runtime/Installation/LuckyWheelInstaller.cs)
+- [`LuckyWheelInstaller.Install`](Runtime/Installation/LuckyWheelInstaller.cs)
+- [`LuckyWheelModel.GetState`](Runtime/Domain/LuckyWheelModel.cs)
+- [`LuckyWheelModel.TrySpin`](Runtime/Domain/LuckyWheelModel.cs)
+- [`LuckyWheelModel.RetryPendingGrant`](Runtime/Domain/LuckyWheelModel.cs)
+
+**Asmdef:** `Dreamy.LuckyWheel.Runtime`.
+
+**Dependency:** `com.dreamy.core` ≥ 1.1.2, `com.dreamy.dataconfig` ≥ 0.2.0, `com.dreamy.datasave` ≥ 0.2.0, `com.dreamy.feature.economy` ≥ 0.1.0, `com.dreamy.feature` ≥ 0.1.0, `com.dreamy.ui` ≥ 0.2.0, `com.unity.nuget.newtonsoft-json` ≥ 3.2.1, `com.unity.ugui` ≥ 2.0.0, `com.cysharp.unitask` ≥ 2.5.10.
+
+Cài dependency trước khi import sample. Khởi tạo tại composition root, truyền dependency xuống consumer; owner giải phóng subscription/tác vụ/handle khi kết thúc. Đọc README đầy đủ để chọn integration/sample đúng owner.
+<!-- DREAMY-QUICKSTART:END -->
+
 `com.dreamy.feature.lucky-wheel` selects a weighted reward, persists the selected outcome, grants it through the shared economy wallet, then asks the host view to reveal that result. The animation never decides the reward.
 
 ## Bootstrap
